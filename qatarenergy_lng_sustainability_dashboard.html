@@ -1,0 +1,346 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.dash { padding: 24px 20px; }
+.header { margin-bottom: 24px; }
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 36px; height: 36px; background: #8B1A1A; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 22px; height: 22px; }
+.brand-text h1 { font-size: 15px; font-weight: 500; color: var(--color-text-primary); line-height: 1.2; }
+.brand-text p { font-size: 12px; color: var(--color-text-secondary); }
+.badge { font-size: 11px; background: var(--color-background-success); color: var(--color-text-success); padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.tab-row { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 0; }
+.tab { font-size: 13px; color: var(--color-text-secondary); padding: 6px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.active { color: #8B1A1A; border-bottom: 2px solid #8B1A1A; font-weight: 500; }
+.section { display: none; }
+.section.active { display: block; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 14px 12px; }
+.kpi-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; line-height: 1.3; }
+.kpi-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+.kpi-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; }
+.kpi-accent { color: #2d7a3a; }
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.chart-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; }
+.chart-card.full { grid-column: 1 / -1; }
+.chart-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.chart-sub { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 12px; }
+.chart-wrap { position: relative; width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 11px; color: var(--color-text-secondary); }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.leg-sq { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+.progress-row { display: flex; flex-direction: column; gap: 10px; }
+.prog-item { }
+.prog-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+.prog-label span:first-child { color: var(--color-text-primary); }
+.prog-label span:last-child { color: var(--color-text-secondary); }
+.prog-track { height: 8px; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+.milestone-list { display: flex; flex-direction: column; gap: 0; }
+.ms-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.ms-item:last-child { border-bottom: none; }
+.ms-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; margin-top: 1px; }
+.ms-content h4 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.ms-content p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+.award-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.award-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.award-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.award-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+.award-body { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.4; }
+@media (max-width: 520px) {
+  .chart-grid { grid-template-columns: 1fr; }
+  .award-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+
+<div class="dash">
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo-mark">
+          <svg viewBox="0 0 22 22" fill="none">
+            <path d="M11 2L4 7v8l7 5 7-5V7z" fill="white" opacity="0.9"/>
+            <path d="M11 2L4 7l7 4 7-4z" fill="white" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>QatarEnergy LNG</h1>
+          <p>2024 Sustainability Performance</p>
+        </div>
+      </div>
+      <span class="badge">GRI 11 Aligned · 40 Years of Excellence</span>
+    </div>
+  </div>
+
+  <div class="tab-row">
+    <div class="tab active" onclick="showTab('env')">Environment</div>
+    <div class="tab" onclick="showTab('social')">People & Safety</div>
+    <div class="tab" onclick="showTab('progress')">2030 Progress</div>
+    <div class="tab" onclick="showTab('highlights')">Highlights</div>
+  </div>
+
+  <!-- ENVIRONMENT -->
+  <div class="section active" id="env">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">GHG intensity reduction since 2013</div><div class="kpi-value">12%</div><div class="kpi-sub kpi-accent">↑ On track for 20% by 2030</div></div>
+      <div class="kpi"><div class="kpi-label">Flaring intensity reduction since 2013</div><div class="kpi-value">70%</div><div class="kpi-sub kpi-accent">↑ World-leading performance</div></div>
+      <div class="kpi"><div class="kpi-label">Wastewater recycled & reused</div><div class="kpi-value">74%</div><div class="kpi-sub kpi-accent">↑ Record for 2nd year running</div></div>
+      <div class="kpi"><div class="kpi-label">Waste recycling rate</div><div class="kpi-value">56%</div><div class="kpi-sub kpi-accent">↑ Exceeded 2024 target</div></div>
+      <div class="kpi"><div class="kpi-label">CO₂ injected since 2019</div><div class="kpi-value">7.5M</div><div class="kpi-sub">tonnes — largest CCS in region</div></div>
+      <div class="kpi"><div class="kpi-label">Regulatory non-compliance</div><div class="kpi-value">0</div><div class="kpi-sub kpi-accent">↑ Zero incidents in 2024</div></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title">Air quality improvements since 2013</div>
+        <div class="chart-sub">Emissions intensity reduction (%)</div>
+        <div class="chart-wrap" style="height:200px"><canvas id="airChart"></canvas></div>
+        <div class="legend">
+          <span><span class="leg-sq" style="background:#8B1A1A"></span>NOx −24%</span>
+          <span><span class="leg-sq" style="background:#C8571A"></span>SOx −45%</span>
+          <span><span class="leg-sq" style="background:#E8922A"></span>VOC −46%</span>
+          <span><span class="leg-sq" style="background:#2d7a3a"></span>Flaring −70%</span>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Wastewater management 2024</div>
+        <div class="chart-sub">Breakdown of treated wastewater streams (%)</div>
+        <div class="chart-wrap" style="height:200px"><canvas id="waterChart"></canvas></div>
+        <div class="legend">
+          <span><span class="leg-sq" style="background:#2d7a3a"></span>Desalinated for reuse 65%</span>
+          <span><span class="leg-sq" style="background:#5aab6a"></span>Irrigation 9%</span>
+          <span><span class="leg-sq" style="background:#b8d4c0"></span>Managed discharge 26%</span>
+        </div>
+      </div>
+      <div class="chart-card full">
+        <div class="chart-title">Waste recycling trend 2022–2024</div>
+        <div class="chart-sub">Total waste generated vs recycled (tonnes) with recycling rate</div>
+        <div class="chart-wrap" style="height:180px"><canvas id="wasteChart"></canvas></div>
+        <div class="legend">
+          <span><span class="leg-sq" style="background:#8B1A1A"></span>Total generated</span>
+          <span><span class="leg-sq" style="background:#2d7a3a"></span>Recycled</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="section" id="social">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Employee fatalities</div><div class="kpi-value">0</div><div class="kpi-sub kpi-accent">↑ 5th consecutive year</div></div>
+      <div class="kpi"><div class="kpi-label">LTIF improvement year-on-year</div><div class="kpi-value">27%</div><div class="kpi-sub kpi-accent">↑ Continuous improvement</div></div>
+      <div class="kpi"><div class="kpi-label">Emergency exercises conducted</div><div class="kpi-value">550+</div><div class="kpi-sub">Tier 1, 2 & 3 systems</div></div>
+      <div class="kpi"><div class="kpi-label">Qatari national workforce</div><div class="kpi-value">33%</div><div class="kpi-sub kpi-accent">↑ Progressing toward 2030 goal</div></div>
+      <div class="kpi"><div class="kpi-label">New hires in 2024</div><div class="kpi-value">789</div><div class="kpi-sub">Investing in talent pipeline</div></div>
+      <div class="kpi"><div class="kpi-label">Female employees</div><div class="kpi-value">614</div><div class="kpi-sub">23.5% of workforce</div></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-title">Safety performance</div>
+        <div class="chart-sub">Lost Time Injury Frequency trend (indexed, lower = better)</div>
+        <div class="chart-wrap" style="height:190px"><canvas id="safetyChart"></canvas></div>
+        <div class="legend"><span><span class="leg-sq" style="background:#8B1A1A"></span>LTIF index (2021=100)</span></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Workforce composition 2024</div>
+        <div class="chart-sub">By category</div>
+        <div class="chart-wrap" style="height:190px"><canvas id="workforceChart"></canvas></div>
+        <div class="legend">
+          <span><span class="leg-sq" style="background:#8B1A1A"></span>Qatari nationals 33%</span>
+          <span><span class="leg-sq" style="background:#C8571A"></span>International 67%</span>
+        </div>
+      </div>
+      <div class="chart-card full">
+        <div class="chart-title">MAH scenario training 2024</div>
+        <div class="chart-sub">Major Accident Hazard exercises by tier — 550+ total scenarios conducted</div>
+        <div class="chart-wrap" style="height:140px"><canvas id="mahChart"></canvas></div>
+        <div class="legend">
+          <span><span class="leg-sq" style="background:#8B1A1A"></span>Tier 1 (plant level)</span>
+          <span><span class="leg-sq" style="background:#C8571A"></span>Tier 2 (site level)</span>
+          <span><span class="leg-sq" style="background:#E8922A"></span>Tier 3 (corporate level)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2030 PROGRESS -->
+  <div class="section" id="progress">
+    <div class="chart-card" style="margin-bottom:14px">
+      <div class="chart-title">Environmental targets — progress toward 2030</div>
+      <div class="chart-sub">Current achievement vs 2030 target (as % of target reached)</div>
+      <div class="chart-wrap" style="height:260px; margin-top:8px"><canvas id="targetChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Key milestone tracker</div>
+      <div class="chart-sub">Progress against strategic commitments</div>
+      <div class="progress-row" style="margin-top:8px">
+        <div class="prog-item">
+          <div class="prog-label"><span>GHG intensity reduction (target: 20%)</span><span>12% achieved → 60%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:60%;background:#8B1A1A"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>Flaring reduction (target: &gt;80%)</span><span>70% achieved → 88%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:88%;background:#C8571A"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>CO₂ injection (target: 9.5 MTPA)</span><span>7.5M cumulative → on track</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:72%;background:#E8922A"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>Wastewater reuse (target: &gt;70%)</span><span>74% → target exceeded</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:100%;background:#2d7a3a"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>Waste recycling (target: &gt;70%)</span><span>56% achieved → 80%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:80%;background:#5aab6a"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label"><span>LNG delivery reliability</span><span>97.9% → world-class</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:98%;background:#1B6B8A"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div class="section" id="highlights">
+    <div class="award-grid" style="margin-bottom:16px">
+      <div class="award-card">
+        <div class="award-icon" style="background:#fff3e0">🪸</div>
+        <div><div class="award-title">14,000+ corals relocated</div><div class="award-body">Since 2007, across 1,200 artificial reef structures. Over 22,000 juvenile fish released. Qatar's first coral nursery propagated 15,000–20,000 juveniles.</div></div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon" style="background:#e8f5e9">💧</div>
+        <div><div class="award-title">Best Water Recycling Initiative</div><div class="award-body">Awarded by Kahramaa's Tarsheed Programme for the TIPW facility. 1.8 billion litres of desalinated water saved annually.</div></div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon" style="background:#fce4ec">🔥</div>
+        <div><div class="award-title">JBOG — 10 year anniversary</div><div class="award-body">The Jetty Boil-Off Gas facility has prevented 17.4M tonnes of GHG emissions and recovered 5.8M tonnes of boil-off gas since 2014.</div></div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon" style="background:#e3f2fd">⚗️</div>
+        <div><div class="award-title">Largest CCS in the region</div><div class="award-body">2.2 MTPA CO₂ injection capacity. North Field Expansion will add 3.2 MTA — one of the largest CCS systems in the global LNG industry.</div></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Key milestones timeline</div>
+      <div class="chart-sub">Selected environmental and operational achievements</div>
+      <div class="milestone-list" style="margin-top:10px">
+        <div class="ms-item"><div class="ms-dot" style="background:#fff3e0;color:#8B1A1A">2007</div><div class="ms-content"><h4>Coral Management Programme launched</h4><p>First coral relocation — 4,500 live corals relocated to protected offshore sites.</p></div></div>
+        <div class="ms-item"><div class="ms-dot" style="background:#fce4ec;color:#8B1A1A">2014</div><div class="ms-content"><h4>JBOG Recovery Facility commissioned</h4><p>$1B facility reduces jetty flaring by 90%, saving 28,000 MMSCF of gas annually.</p></div></div>
+        <div class="ms-item"><div class="ms-dot" style="background:#e8f5e9;color:#2d7a3a">2019</div><div class="ms-content"><h4>CO₂ injection facility starts up</h4><p>Largest of its kind in the region — sequesters 2.2 MTPA into subsurface formations.</p></div></div>
+        <div class="ms-item"><div class="ms-dot" style="background:#e3f2fd;color:#1B6B8A">2021</div><div class="ms-content"><h4>TIPW & WRR wastewater facilities operational</h4><p>Advanced MBR + reverse osmosis technology achieves 70%+ wastewater reuse, earning Kahramaa award.</p></div></div>
+        <div class="ms-item"><div class="ms-dot" style="background:#f3e5f5;color:#6A1B9A">2022</div><div class="ms-content"><h4>Environmental Strategy & Implementation Roadmap</h4><p>75+ specific implementation plans launched covering GHG, water, waste, biodiversity and energy.</p></div></div>
+        <div class="ms-item"><div class="ms-dot" style="background:#fff3e0;color:#8B1A1A">2024</div><div class="ms-content"><h4>40 years of excellence & North Field Expansion</h4><p>Production capacity to 142 MTPA. 14,000 corals relocated. Record 74% wastewater reuse. Zero fatalities for 5th year.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const textColor = dark ? '#9c9a92' : '#73726c';
+const gridColor = dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
+
+const baseOpts = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: { callbacks: {} } },
+  scales: { x: { ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor } }, y: { ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor } } }
+};
+
+new Chart(document.getElementById('airChart'), {
+  type: 'bar',
+  data: {
+    labels: ['NOx', 'SOx', 'VOC', 'Flaring'],
+    datasets: [{
+      data: [24, 45, 46, 70],
+      backgroundColor: ['#8B1A1A', '#C8571A', '#E8922A', '#2d7a3a'],
+      borderRadius: 4, borderSkipped: false,
+    }]
+  },
+  options: { ...baseOpts, scales: { x: { ...baseOpts.scales.x, grid: { display: false } }, y: { ...baseOpts.scales.y, max: 100, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + '%' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y + '% reduction since 2013' } } } }
+});
+
+new Chart(document.getElementById('waterChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Desalinated for reuse', 'Irrigation reuse', 'Managed discharge'],
+    datasets: [{ data: [65, 9, 26], backgroundColor: ['#2d7a3a', '#5aab6a', '#b8d4c0'], borderWidth: 0, hoverOffset: 4 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' } } } }
+});
+
+new Chart(document.getElementById('wasteChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2022', '2023', '2024'],
+    datasets: [
+      { label: 'Total generated', data: [17558, 20493, 22615], backgroundColor: dark ? 'rgba(139,26,26,0.3)' : 'rgba(139,26,26,0.15)', borderColor: '#8B1A1A', borderWidth: 1.5, borderRadius: 4, borderSkipped: false },
+      { label: 'Recycled', data: [9262, 11121, 12640], backgroundColor: '#2d7a3a', borderRadius: 4, borderSkipped: false }
+    ]
+  },
+  options: { ...baseOpts, scales: { x: { ...baseOpts.scales.x, grid: { display: false } }, y: { ...baseOpts.scales.y, ticks: { ...baseOpts.scales.y.ticks, callback: v => (v/1000).toFixed(0) + 'k' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() + ' t' } } } }
+});
+
+new Chart(document.getElementById('safetyChart'), {
+  type: 'line',
+  data: {
+    labels: ['2021', '2022', '2023', '2024'],
+    datasets: [{
+      data: [100, 88, 72, 52],
+      borderColor: '#8B1A1A', backgroundColor: dark ? 'rgba(139,26,26,0.15)' : 'rgba(139,26,26,0.08)',
+      fill: true, tension: 0.4, pointRadius: 5, pointBackgroundColor: '#8B1A1A', pointBorderColor: '#fff', pointBorderWidth: 2
+    }]
+  },
+  options: { ...baseOpts, scales: { x: { ...baseOpts.scales.x, grid: { display: false } }, y: { ...baseOpts.scales.y, reverse: true, ticks: { ...baseOpts.scales.y.ticks, callback: v => v } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => 'LTIF index: ' + ctx.parsed.y + ' (lower = better)' } } } }
+});
+
+new Chart(document.getElementById('workforceChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Qatari nationals', 'International workforce'],
+    datasets: [{ data: [33, 67], backgroundColor: ['#8B1A1A', dark ? 'rgba(139,26,26,0.25)' : 'rgba(139,26,26,0.12)'], borderWidth: 0, hoverOffset: 4 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' } } } }
+});
+
+new Chart(document.getElementById('mahChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Tier 1 — plant level', 'Tier 2 — site level', 'Tier 3 — corporate'],
+    datasets: [{ data: [280, 190, 80], backgroundColor: ['#8B1A1A', '#C8571A', '#E8922A'], borderRadius: 4, borderSkipped: false }]
+  },
+  options: { ...baseOpts, indexAxis: 'y', scales: { x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, callback: v => v + ' exercises' } }, y: { ...baseOpts.scales.y, grid: { display: false } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.x + ' exercises' } } } }
+});
+
+new Chart(document.getElementById('targetChart'), {
+  type: 'bar',
+  data: {
+    labels: ['GHG intensity\nreduction', 'Flaring\nreduction', 'CO₂ injection\nprogress', 'Wastewater\nreuse', 'Waste\nrecycling', 'Energy intensity\nreduction'],
+    datasets: [
+      { label: 'Achieved', data: [60, 88, 72, 105, 80, 95], backgroundColor: '#8B1A1A', borderRadius: [4,4,0,0], borderSkipped: false },
+      { label: 'Remaining to 2030 target', data: [40, 12, 28, 0, 20, 5], backgroundColor: dark ? 'rgba(139,26,26,0.2)' : 'rgba(139,26,26,0.1)', borderRadius: [4,4,0,0], borderSkipped: false }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    scales: {
+      x: { ...baseOpts.scales.x, stacked: true, grid: { display: false }, ticks: { ...baseOpts.scales.x.ticks, maxRotation: 0 } },
+      y: { ...baseOpts.scales.y, stacked: true, max: 115, ticks: { ...baseOpts.scales.y.ticks, callback: v => v > 100 ? '✓' : v + '%' } }
+    },
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + Math.min(ctx.parsed.y, 100) + '%' } } }
+  }
+});
+
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+</script>
